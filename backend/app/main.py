@@ -1,6 +1,13 @@
 from fastapi import FastAPI
 
-app = FastAPI()
+from backend.app.config import settings
+
+app = FastAPI(title=settings.app_name)
+
+
 @app.get("/")
 def home():
-    return {"message": "Hello, Gmail AI Agent!"}
+    return {
+        "app_name": settings.app_name,
+        "debug": settings.debug,
+    }
